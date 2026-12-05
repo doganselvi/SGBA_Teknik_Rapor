@@ -2,47 +2,51 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SGBA – UI Mockup v2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>SGBA – Çalışan Demo v3</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #000000; font-family: 'Segoe UI', Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; }
- 
-h2 { color: #fff; font-size: 16px; font-weight: 500; margin-bottom: 4px; text-align: center; }
-.subtitle { color: rgba(255,255,255,0.35); font-size: 11px; margin-bottom: 20px; text-align: center; }
- 
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { background: #000; }
+body { font-family: 'Segoe UI', Arial, sans-serif; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: 12px 12px 24px; color: #fff; -webkit-user-select: none; user-select: none; }
+
+#head { text-align: center; padding-top: 4px; }
+h2 { color: #fff; font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+.subtitle { color: rgba(255,255,255,0.4); font-size: 11px; margin-bottom: 10px; }
+
+.layout { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; align-items: flex-start; width: 100%; }
+.stage { position: relative; flex: 0 0 auto; }
+
 .phone {
-  width: 220px;
-  background: #000000;
-  border-radius: 40px;
-  padding: 16px 12px;
-  border: 2px solid #1a1a1a;
-  box-shadow: 0 0 0 1px #0a0a0a;
-  position: relative;
+  position: absolute; top: 0; left: 0; transform-origin: top left;
+  width: 220px; background: #000; border-radius: 40px; padding: 16px 12px;
+  border: 2px solid #1a1a1a; box-shadow: 0 0 0 1px #0a0a0a, 0 10px 40px rgba(58,123,213,0.08);
 }
 .notch { width: 64px; height: 11px; background: #0a0a0a; border-radius: 8px; margin: 0 auto 12px; }
-.screen { background: #0c0c0c; border-radius: 26px; overflow: hidden; min-height: 400px; position: relative; }
-.status-bar { display: flex; justify-content: space-between; padding: 7px 14px 4px; font-size: 9px; color: rgba(255,255,255,0.6); position: relative; z-index: 50; }
- 
+.screen { background: #0c0c0c; border-radius: 26px; overflow: hidden; height: 480px; position: relative; }
+.status-bar { display: flex; justify-content: space-between; padding: 7px 14px 4px; font-size: 9px; color: rgba(255,255,255,0.6); position: relative; z-index: 50; height: 20px; }
+
 /* Ekranlar */
-.ekran { display: none; position: absolute; top: 20px; left: 0; right: 0; bottom: 0; overflow-y: auto; }
+.ekran { display: none; position: absolute; top: 20px; left: 0; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; scrollbar-width: none; }
+.ekran::-webkit-scrollbar { display: none; }
 .ekran.aktif { display: block; animation: fadeIn 0.25s ease; }
 @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
- 
+
 /* Ana Ekran */
+#scr-home { touch-action: none; }
+#home-trail { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; opacity: 0; }
 .app-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; padding: 10px 8px; }
 .app-ic { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 17px; margin: 0 auto; cursor: pointer; transition: transform 0.1s; }
 .app-ic:active { transform: scale(0.9); }
 .app-nm { font-size: 7px; color: rgba(255,255,255,0.65); text-align: center; margin-top: 2px; }
 .no-trace-bar { margin: 4px 8px; padding: 6px; background: rgba(255,255,255,0.04); border-radius: 10px; text-align: center; }
- 
+
 /* Header bar */
 .screen-header { background: #0e1750; padding: 10px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 0.5px solid rgba(255,255,255,0.08); }
 .back-btn { font-size: 16px; color: rgba(255,255,255,0.6); cursor: pointer; padding: 2px 6px; border-radius: 6px; transition: background 0.15s; }
 .back-btn:hover { background: rgba(255,255,255,0.08); }
 .hdr-title { font-size: 12px; font-weight: 600; color: #fff; }
 .hdr-sub { font-size: 8px; color: rgba(255,255,255,0.4); margin-top: 1px; }
- 
+
 /* Ayarlar satırları */
 .sec-label { padding: 8px 14px 3px; font-size: 8px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.5px; }
 .row { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-bottom: 0.5px solid rgba(255,255,255,0.05); cursor: pointer; transition: background 0.15s; }
@@ -51,19 +55,19 @@ h2 { color: #fff; font-size: 16px; font-weight: 500; margin-bottom: 4px; text-al
 .row-lbl { font-size: 10px; color: rgba(255,255,255,0.85); font-weight: 500; }
 .row-sub { font-size: 8px; color: rgba(255,255,255,0.35); margin-top: 1px; }
 .chevron { width: 6px; height: 6px; border-right: 1.5px solid rgba(255,255,255,0.3); border-bottom: 1.5px solid rgba(255,255,255,0.3); transform: rotate(-45deg); }
- 
+
 /* Toggle */
 .toggle { width: 28px; height: 16px; border-radius: 8px; background: rgba(255,255,255,0.15); position: relative; transition: background 0.3s; cursor: pointer; flex-shrink: 0; }
 .toggle.on { background: #3a7bd5; }
 .toggle::after { content:''; position: absolute; width: 12px; height: 12px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: transform 0.3s; }
 .toggle.on::after { transform: translateX(12px); }
- 
+
 /* Gesture Kayıt Ekranı */
 #scr-kayit { background: #0a1142; }
 .canvas-wrap { margin: 10px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(58,123,213,0.4); border-radius: 14px; padding: 8px; transition: border-color 0.3s; }
 .canvas-wrap.fail-border { border-color: rgba(232,69,69,0.5); border-style: solid; }
 .canvas-wrap.ok-border { border-color: rgba(58,123,213,0.7); border-style: solid; }
-canvas { display: block; border-radius: 10px; cursor: crosshair; width: 100%; touch-action: none; }
+#gc { display: block; border-radius: 10px; cursor: crosshair; width: 100%; height: 130px; touch-action: none; }
 .canvas-hint { font-size: 8px; color: rgba(255,255,255,0.3); text-align: center; margin-top: 5px; min-height: 11px; transition: color 0.3s; }
 .canvas-hint.warn { color: rgba(232,69,69,0.85); }
 .canvas-hint.ok { color: rgba(58,123,213,0.9); }
@@ -76,8 +80,8 @@ canvas { display: block; border-radius: 10px; cursor: crosshair; width: 100%; to
 .rec-btn { margin: 0 10px; width: calc(100% - 20px); padding: 8px; border-radius: 10px; border: none; font-size: 10px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
 .rec-btn.green { background: #3a7bd5; color: #fff; }
 .rec-btn.green:disabled { opacity: 0.4; cursor: default; }
-.rec-btn.gray { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); margin-top: 5px; }
- 
+.rec-btn.gray { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); margin-top: 5px; margin-bottom: 10px; }
+
 /* Benzerlik barı */
 .sim-bar-wrap { margin: 0 10px 8px; display: none; }
 .sim-label { display: flex; justify-content: space-between; font-size: 8px; color: rgba(255,255,255,0.3); margin-bottom: 3px; }
@@ -85,28 +89,28 @@ canvas { display: block; border-radius: 10px; cursor: crosshair; width: 100%; to
 .sim-bar-fill { height: 100%; border-radius: 4px; background: #3a7bd5; width: 0%; transition: width 0.5s cubic-bezier(0.4,0,0.2,1), background 0.3s; }
 .sim-bar-fill.low { background: #e84545; }
 .sim-bar-fill.mid { background: #f0a742; }
- 
+
 /* Kayıt info kartları */
-.kayit-info-row { display: flex; gap: 6px; margin: 8px 10px 4px; }
+.kayit-info-row { display: flex; gap: 6px; margin: 8px 10px 8px; }
 .kayit-info-card { flex: 1; background: rgba(255,255,255,0.04); border: 0.5px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 6px 4px; text-align: center; }
 .kayit-info-card .ki-label { font-size: 6.5px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
 .kayit-info-card .ki-val { font-size: 10px; color: #fff; font-weight: 600; font-family: monospace; }
 .kayit-info-card .ki-val.green { color: #3a7bd5; }
 .kayit-info-card .ki-val.red { color: #e84545; }
 .kayit-info-card .ki-val.amber { color: #f0a742; }
- 
+
 /* PIN ekranı */
 .pin-display { display: flex; justify-content: center; gap: 10px; margin: 18px 0; }
 .pin-box { width: 34px; height: 40px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(58,123,213,0.4); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; font-family: monospace; }
-.pin-keypad { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 0 10px; }
-.pin-key { background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px 0; font-size: 13px; color: #fff; text-align: center; cursor: pointer; transition: background 0.15s; font-weight: 600; }
+.pin-keypad { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 0 10px; width: calc(100% - 20px); }
+.pin-key { background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px 0; font-size: 13px; color: #fff; text-align: center; cursor: pointer; transition: background 0.15s; font-weight: 600; touch-action: manipulation; }
 .pin-key:hover { background: rgba(58,123,213,0.25); }
 .pin-key:active { background: rgba(58,123,213,0.4); }
-.pin-key.wide { grid-column: span 1; font-size: 10px; color: rgba(255,255,255,0.4); }
+.pin-key.wide { font-size: 10px; color: rgba(255,255,255,0.4); }
 .pin-title { text-align: center; font-size: 12px; font-weight: 600; color: #fff; margin: 14px 0 2px; }
 .pin-sub { text-align: center; font-size: 8px; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
 .pin-shield { width: 40px; height: 40px; border-radius: 50%; background: rgba(58,123,213,0.15); border: 1.5px solid #3a7bd5; display: flex; align-items: center; justify-content: center; font-size: 18px; margin: 6px auto 0; }
- 
+
 /* Tolerans Ekranı */
 .tol-option { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 0.5px solid rgba(255,255,255,0.05); cursor: pointer; transition: background 0.15s; }
 .tol-option:hover { background: rgba(255,255,255,0.03); }
@@ -114,9 +118,9 @@ canvas { display: block; border-radius: 10px; cursor: crosshair; width: 100%; to
 .tol-sub { font-size: 8px; color: rgba(255,255,255,0.35); margin-top: 1px; }
 .tol-check { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 9px; transition: all 0.2s; }
 .tol-check.selected { background: #3a7bd5; border-color: #3a7bd5; color: #fff; }
- 
+
 /* Başarı / Gizli Panel */
-.success-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; gap: 7px; min-height: 360px; }
+.success-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; gap: 7px; min-height: 420px; }
 .suc-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(58,123,213,0.2); border: 1.5px solid #3a7bd5; display: flex; align-items: center; justify-content: center; font-size: 22px; animation: pop 0.4s ease; }
 @keyframes pop { 0%{transform:scale(0.7);opacity:0} 70%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
 .suc-title { font-size: 13px; font-weight: 600; color: #fff; }
@@ -127,596 +131,694 @@ canvas { display: block; border-radius: 10px; cursor: crosshair; width: 100%; to
 .sapp-nm { font-size: 7px; color: rgba(255,255,255,0.6); }
 .zero-badge { font-size: 7px; background: rgba(58,123,213,0.15); color: #3a7bd5; padding: 3px 8px; border-radius: 5px; border: 0.5px solid rgba(58,123,213,0.3); margin-top: 4px; }
 .divider { height: 0.5px; background: rgba(255,255,255,0.07); width: 100%; margin: 2px 0; }
- 
+
 /* Toast */
-.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: rgba(58,123,213,0.95); color: #fff; padding: 8px 18px; border-radius: 20px; font-size: 11px; font-weight: 600; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 100; white-space: nowrap; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: rgba(58,123,213,0.95); color: #fff; padding: 9px 18px; border-radius: 20px; font-size: 12px; font-weight: 600; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 100; max-width: 92vw; text-align: center; }
 .toast.show { opacity: 1; }
- 
-/* Step indicator */
-.step-info { text-align: center; font-size: 9px; color: rgba(255,255,255,0.4); padding: 6px 0 2px; }
- 
-/* Navigasyon çubuk */
-.nav-bar { display: flex; justify-content: center; gap: 6px; padding: 8px 0 4px; }
-.nav-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.15); }
-.nav-dot.cur { background: #fff; }
+.toast.err { background: rgba(200,50,50,0.95); }
+
+/* Bilgi paneli */
+.info-col { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 8px; }
+.card { background: rgba(255,255,255,0.04); border: 0.5px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 12px; font-size: 11px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+.card b { color: #3a7bd5; font-weight: 600; }
+#durum-kart { background: rgba(58,123,213,0.06); border-color: rgba(58,123,213,0.15); font-size: 10px; }
+.reset-btn { background: transparent; color: rgba(255,255,255,0.4); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 7px; font-size: 10px; cursor: pointer; }
+.reset-btn:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
 </style>
 </head>
 <body>
- 
-<h2>SGBA — İnteraktif UI Demo</h2>
-<div class="subtitle">Ayarlara tıkla · Gesture çiz · Sistemi aktif et</div>
- 
-<div class="phone">
-  <div class="notch"></div>
-  <div class="screen" id="main-screen">
-    <div class="status-bar"><span id="saat">9:41</span><span>●●● 5G 🔋</span></div>
- 
-    <!-- ANA EKRAN -->
-    <div class="ekran aktif" id="scr-home">
-      <div class="app-grid">
-        <div><div class="app-ic" style="background:#1a73e8">📞</div><div class="app-nm">Telefon</div></div>
-        <div><div class="app-ic" style="background:#34a853">💬</div><div class="app-nm">Mesaj</div></div>
-        <div><div class="app-ic" style="background:#ea4335">📷</div><div class="app-nm">Kamera</div></div>
-        <div><div class="app-ic" style="background:#fbbc04">🎵</div><div class="app-nm">Müzik</div></div>
-        <div><div class="app-ic" style="background:#9c27b0">📸</div><div class="app-nm">Galeri</div></div>
-        <div><div class="app-ic" style="background:#ff5722">🌐</div><div class="app-nm">Chrome</div></div>
-        <div onclick="git('scr-ayarlar')" style="cursor:pointer"><div class="app-ic" style="background:#009688">⚙️</div><div class="app-nm" style="color:#3a7bd5">Ayarlar</div></div>
-        <div><div class="app-ic" style="background:#607d8b">🗺️</div><div class="app-nm">Harita</div></div>
-      </div>
-      <div class="no-trace-bar">
-        <div style="font-size:7px;color:rgba(255,255,255,0.3)" id="home-status">Güvenli Klasör yok · Gizli simge yok</div>
-        <div style="font-size:8px;color:rgba(255,255,255,0.5);margin-top:2px">⚙️ Ayarlar'a tıkla → SGBA'yı aktif et</div>
-      </div>
-    </div>
- 
-    <!-- AYARLAR ANA -->
-    <div class="ekran" id="scr-ayarlar">
-      <div class="screen-header">
-        <span class="back-btn" onclick="git('scr-home')">←</span>
-        <div><div class="hdr-title">Görünmez Erişim</div><div class="hdr-sub">Ayarlar → Güvenlik → Görünmez Erişim</div></div>
-      </div>
-      <div class="sec-label">Gesture Kilidi</div>
-      <div class="row" onclick="toggleSGBA()">
-        <div><div class="row-lbl">SGBA Aktif</div><div class="row-sub">Görünmez gesture kilidi</div></div>
-        <div class="toggle" id="toggle-sgba"></div>
-      </div>
-      <div class="row" onclick="git('scr-kayit')">
-        <div><div class="row-lbl">Gesture Kaydet</div><div class="row-sub" id="kayit-sub">Henüz kaydedilmedi</div></div>
-        <div class="chevron"></div>
-      </div>
-      <div class="sec-label">Güvenlik Profili</div>
-      <div class="row" onclick="git('scr-tolerans')">
-        <div><div class="row-lbl">Tolerans</div><div class="row-sub" id="tol-sub">%85 · Standart</div></div>
-        <div class="chevron"></div>
-      </div>
-      <div class="row" onclick="toggleKnox()">
-        <div><div class="row-lbl">Knox Biyometrik</div><div class="row-sub">Ek parmak izi katmanı</div></div>
-        <div class="toggle" id="toggle-knox"></div>
-      </div>
-      <div class="sec-label">Yedek Erişim</div>
-      <div class="row">
-        <div><div class="row-lbl">Samsung Hesabı</div><div class="row-sub">Gesture unutulursa</div></div>
-        <div class="chevron"></div>
-      </div>
-      <div style="padding:10px 14px">
-        <div style="font-size:8px;color:rgba(255,255,255,0.2);text-align:center" id="sgba-durum">SGBA şu an pasif</div>
-      </div>
-    </div>
- 
-    <!-- GESTURE KAYIT -->
-    <div class="ekran" id="scr-kayit">
-      <div class="screen-header">
-        <span class="back-btn" onclick="git('scr-ayarlar')">←</span>
-        <div><div class="hdr-title" id="kayit-baslik">Adım 1/3 — Gesture Çiz</div><div class="hdr-sub" id="kayit-altbaslik">Parmağını kaldırmadan tek hamlede çiz</div></div>
-      </div>
-      <div class="repeat-dots">
-        <div class="rdot active" id="rd1"></div>
-        <div class="rdot" id="rd2"></div>
-        <div class="rdot" id="rd3"></div>
-      </div>
-      <div class="fail-msg" id="fail-msg"></div>
-      <div class="canvas-wrap" id="canvas-wrap">
-        <canvas id="gc" height="130"></canvas>
-        <div class="canvas-hint" id="gc-hint">Parmağını sürükle</div>
-      </div>
-      <div class="sim-bar-wrap" id="sim-bar-wrap">
-        <div class="sim-label"><span>Vektör benzerliği</span><span id="sim-pct-label">—</span></div>
-        <div class="sim-bar-bg"><div class="sim-bar-fill" id="sim-bar"></div></div>
-      </div>
-      <div class="kayit-info-row">
-        <div class="kayit-info-card"><div class="ki-label">Tekrar</div><div class="ki-val green" id="ki-rep">0 / 3</div></div>
-        <div class="kayit-info-card"><div class="ki-label">Benzerlik</div><div class="ki-val" id="ki-sim">—</div></div>
-        <div class="kayit-info-card"><div class="ki-label">Uzunluk</div><div class="ki-val" id="ki-len">— px</div></div>
-        <div class="kayit-info-card"><div class="ki-label">Durum</div><div class="ki-val" id="ki-status">Bekliyor</div></div>
-      </div>
-      <button class="rec-btn green" id="onay-btn" onclick="onaylaAdim()" disabled>Onayla</button>
-      <button class="rec-btn gray" onclick="temizle()">Tekrar Çiz</button>
-    </div>
- 
-    <!-- TOLERANS SEÇİMİ -->
-    <div class="ekran" id="scr-tolerans">
-      <div class="screen-header">
-        <span class="back-btn" onclick="git('scr-ayarlar')">←</span>
-        <div><div class="hdr-title">Tolerans Ayarı</div><div class="hdr-sub">Eşleşme hassasiyeti</div></div>
-      </div>
-      <div style="height:8px"></div>
-      <div class="tol-option" onclick="secTolerans(80,'%80 · Kolay')">
-        <div><div class="tol-label">%80 — Kolay</div><div class="tol-sub">Geniş tolerans, hızlı erişim</div></div>
-        <div class="tol-check" id="tc-80"></div>
-      </div>
-      <div class="tol-option" onclick="secTolerans(85,'%85 · Standart')">
-        <div><div class="tol-label">%85 — Standart</div><div class="tol-sub">Önerilen · dengeli güvenlik</div></div>
-        <div class="tol-check selected" id="tc-85">✓</div>
-      </div>
-      <div class="tol-option" onclick="secTolerans(90,'%90 · Yüksek')">
-        <div><div class="tol-label">%90 — Yüksek Güvenlik</div><div class="tol-sub">Sıkı eşleşme, maksimum koruma</div></div>
-        <div class="tol-check" id="tc-90"></div>
-      </div>
-      <div class="tol-option" onclick="secTolerans(95,'%95 · Maksimum')">
-        <div><div class="tol-label">%95 — Maksimum</div><div class="tol-sub">Gazeteci / aktivist senaryoları</div></div>
-        <div class="tol-check" id="tc-95"></div>
-      </div>
-    </div>
- 
-    <!-- PIN EKRANI -->
-    <div class="ekran" id="scr-pin">
-      <div class="success-wrap" style="min-height:400px;justify-content:flex-start;padding-top:24px">
-        <div class="pin-shield">🛡️</div>
-        <div class="pin-title">Gesture Doğrulandı</div>
-        <div class="pin-sub">Devam etmek için PIN gir</div>
-        <div class="pin-display">
-          <div class="pin-box" id="pb1"></div>
-          <div class="pin-box" id="pb2"></div>
-          <div class="pin-box" id="pb3"></div>
-          <div class="pin-box" id="pb4"></div>
+
+<div id="head">
+  <h2>SGBA — İnteraktif UI Demo</h2>
+  <div class="subtitle">Ayarlara dokun · Gesture çiz · Ana ekranda aynı hareketi tekrarla</div>
+</div>
+
+<div class="layout">
+  <div class="stage" id="stage">
+    <div class="phone" id="phone">
+      <div class="notch"></div>
+      <div class="screen" id="main-screen">
+        <div class="status-bar"><span id="saat">9:41</span><span>●●● 5G 🔋</span></div>
+
+        <!-- ANA EKRAN -->
+        <div class="ekran aktif" id="scr-home">
+          <div class="app-grid">
+            <div><div class="app-ic" style="background:#1a73e8">📞</div><div class="app-nm">Telefon</div></div>
+            <div><div class="app-ic" style="background:#34a853">💬</div><div class="app-nm">Mesaj</div></div>
+            <div><div class="app-ic" style="background:#ea4335">📷</div><div class="app-nm">Kamera</div></div>
+            <div><div class="app-ic" style="background:#fbbc04">🎵</div><div class="app-nm">Müzik</div></div>
+            <div><div class="app-ic" style="background:#9c27b0">📸</div><div class="app-nm">Galeri</div></div>
+            <div><div class="app-ic" style="background:#ff5722">🌐</div><div class="app-nm">Chrome</div></div>
+            <div onclick="openAyarlar()" style="cursor:pointer"><div class="app-ic" style="background:#009688">⚙️</div><div class="app-nm" style="color:#3a7bd5">Ayarlar</div></div>
+            <div><div class="app-ic" style="background:#607d8b">🗺️</div><div class="app-nm">Harita</div></div>
+          </div>
+          <div class="no-trace-bar">
+            <div style="font-size:7px;color:rgba(255,255,255,0.3)" id="home-status">Güvenli Klasör yok · Gizli simge yok</div>
+            <div style="font-size:8px;color:rgba(255,255,255,0.5);margin-top:2px" id="home-hint">⚙️ Ayarlar'a dokun → SGBA'yı aktif et</div>
+          </div>
+          <canvas id="home-trail"></canvas>
         </div>
-        <div class="canvas-hint" id="pin-hint" style="margin-bottom:6px">PIN: 1938</div>
-        <div class="pin-keypad">
-          <div class="pin-key" onclick="pinTus('1')">1</div>
-          <div class="pin-key" onclick="pinTus('2')">2</div>
-          <div class="pin-key" onclick="pinTus('3')">3</div>
-          <div class="pin-key" onclick="pinTus('4')">4</div>
-          <div class="pin-key" onclick="pinTus('5')">5</div>
-          <div class="pin-key" onclick="pinTus('6')">6</div>
-          <div class="pin-key" onclick="pinTus('7')">7</div>
-          <div class="pin-key" onclick="pinTus('8')">8</div>
-          <div class="pin-key" onclick="pinTus('9')">9</div>
-          <div class="pin-key wide" onclick="pinSil()">Sil</div>
-          <div class="pin-key" onclick="pinTus('0')">0</div>
-          <div class="pin-key wide" onclick="git('scr-home')">İptal</div>
+
+        <!-- AYARLAR ANA -->
+        <div class="ekran" id="scr-ayarlar">
+          <div class="screen-header">
+            <span class="back-btn" onclick="git('scr-home')">←</span>
+            <div><div class="hdr-title">Görünmez Erişim</div><div class="hdr-sub">Ayarlar → Güvenlik → Görünmez Erişim</div></div>
+          </div>
+          <div class="sec-label">Gesture Kilidi</div>
+          <div class="row" onclick="toggleSGBA()">
+            <div><div class="row-lbl">SGBA Aktif</div><div class="row-sub">Görünmez gesture kilidi</div></div>
+            <div class="toggle" id="toggle-sgba"></div>
+          </div>
+          <div class="row" onclick="git('scr-kayit')">
+            <div><div class="row-lbl">Gesture Kaydet</div><div class="row-sub" id="kayit-sub">Henüz kaydedilmedi</div></div>
+            <div class="chevron"></div>
+          </div>
+          <div class="sec-label">Güvenlik Profili</div>
+          <div class="row" onclick="git('scr-tolerans')">
+            <div><div class="row-lbl">Tolerans</div><div class="row-sub" id="tol-sub">%85 · Standart</div></div>
+            <div class="chevron"></div>
+          </div>
+          <div class="row" onclick="toggleKnox()">
+            <div><div class="row-lbl">Knox Biyometrik</div><div class="row-sub">Ek parmak izi katmanı</div></div>
+            <div class="toggle" id="toggle-knox"></div>
+          </div>
+          <div class="sec-label">Yedek Erişim</div>
+          <div class="row" onclick="toast('Demo: Samsung Hesabı ile kurtarma')">
+            <div><div class="row-lbl">Samsung Hesabı</div><div class="row-sub">Gesture unutulursa</div></div>
+            <div class="chevron"></div>
+          </div>
+          <div style="padding:10px 14px">
+            <div style="font-size:8px;color:rgba(255,255,255,0.2);text-align:center" id="sgba-durum">SGBA şu an pasif</div>
+          </div>
         </div>
-      </div>
+
+        <!-- GESTURE KAYIT -->
+        <div class="ekran" id="scr-kayit">
+          <div class="screen-header">
+            <span class="back-btn" onclick="git('scr-ayarlar')">←</span>
+            <div><div class="hdr-title" id="kayit-baslik">Adım 1/3 — Gesture Çiz</div><div class="hdr-sub" id="kayit-altbaslik">Parmağını kaldırmadan tek hamlede çiz</div></div>
+          </div>
+          <div class="repeat-dots">
+            <div class="rdot active" id="rd1"></div>
+            <div class="rdot" id="rd2"></div>
+            <div class="rdot" id="rd3"></div>
+          </div>
+          <div class="fail-msg" id="fail-msg"></div>
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="gc" height="130"></canvas>
+            <div class="canvas-hint" id="gc-hint">Parmağını / fareni sürükle</div>
+          </div>
+          <div class="sim-bar-wrap" id="sim-bar-wrap">
+            <div class="sim-label"><span>Vektör benzerliği</span><span id="sim-pct-label">—</span></div>
+            <div class="sim-bar-bg"><div class="sim-bar-fill" id="sim-bar"></div></div>
+          </div>
+          <div class="kayit-info-row">
+            <div class="kayit-info-card"><div class="ki-label">Tekrar</div><div class="ki-val green" id="ki-rep">0 / 3</div></div>
+            <div class="kayit-info-card"><div class="ki-label">Benzerlik</div><div class="ki-val" id="ki-sim">—</div></div>
+            <div class="kayit-info-card"><div class="ki-label">Uzunluk</div><div class="ki-val" id="ki-len">— px</div></div>
+            <div class="kayit-info-card"><div class="ki-label">Durum</div><div class="ki-val" id="ki-status">Bekliyor</div></div>
+          </div>
+          <button class="rec-btn green" id="onay-btn" onclick="onaylaAdim()" disabled>Onayla</button>
+          <button class="rec-btn gray" onclick="temizle()">Tekrar Çiz</button>
+        </div>
+
+        <!-- TOLERANS SEÇİMİ -->
+        <div class="ekran" id="scr-tolerans">
+          <div class="screen-header">
+            <span class="back-btn" onclick="git('scr-ayarlar')">←</span>
+            <div><div class="hdr-title">Tolerans Ayarı</div><div class="hdr-sub">Eşleşme hassasiyeti</div></div>
+          </div>
+          <div style="height:8px"></div>
+          <div class="tol-option" onclick="secTolerans(80,'%80 · Kolay')">
+            <div><div class="tol-label">%80 — Kolay</div><div class="tol-sub">Geniş tolerans, hızlı erişim</div></div>
+            <div class="tol-check" id="tc-80"></div>
+          </div>
+          <div class="tol-option" onclick="secTolerans(85,'%85 · Standart')">
+            <div><div class="tol-label">%85 — Standart</div><div class="tol-sub">Önerilen · dengeli güvenlik</div></div>
+            <div class="tol-check selected" id="tc-85">✓</div>
+          </div>
+          <div class="tol-option" onclick="secTolerans(90,'%90 · Yüksek')">
+            <div><div class="tol-label">%90 — Yüksek Güvenlik</div><div class="tol-sub">Sıkı eşleşme, maksimum koruma</div></div>
+            <div class="tol-check" id="tc-90"></div>
+          </div>
+          <div class="tol-option" onclick="secTolerans(95,'%95 · Maksimum')">
+            <div><div class="tol-label">%95 — Maksimum</div><div class="tol-sub">Gazeteci / aktivist senaryoları</div></div>
+            <div class="tol-check" id="tc-95"></div>
+          </div>
+        </div>
+
+        <!-- PIN EKRANI -->
+        <div class="ekran" id="scr-pin">
+          <div class="success-wrap" style="justify-content:flex-start;padding-top:24px">
+            <div class="pin-shield">🛡️</div>
+            <div class="pin-title">Gesture Doğrulandı</div>
+            <div class="pin-sub" id="pin-match">Devam etmek için PIN gir</div>
+            <div class="pin-display">
+              <div class="pin-box" id="pb1"></div>
+              <div class="pin-box" id="pb2"></div>
+              <div class="pin-box" id="pb3"></div>
+              <div class="pin-box" id="pb4"></div>
+            </div>
+            <div class="canvas-hint" id="pin-hint" style="margin-bottom:6px">Demo PIN: 1938</div>
+            <div class="pin-keypad">
+              <div class="pin-key" onclick="pinTus('1')">1</div>
+              <div class="pin-key" onclick="pinTus('2')">2</div>
+              <div class="pin-key" onclick="pinTus('3')">3</div>
+              <div class="pin-key" onclick="pinTus('4')">4</div>
+              <div class="pin-key" onclick="pinTus('5')">5</div>
+              <div class="pin-key" onclick="pinTus('6')">6</div>
+              <div class="pin-key" onclick="pinTus('7')">7</div>
+              <div class="pin-key" onclick="pinTus('8')">8</div>
+              <div class="pin-key" onclick="pinTus('9')">9</div>
+              <div class="pin-key wide" onclick="pinSil()">Sil</div>
+              <div class="pin-key" onclick="pinTus('0')">0</div>
+              <div class="pin-key wide" onclick="git('scr-home')">İptal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GİZLİ PANEL -->
+        <div class="ekran" id="scr-gizli">
+          <div class="success-wrap">
+            <div class="suc-icon">🔓</div>
+            <div class="suc-title">Gizli Panel</div>
+            <div class="suc-sub">Gesture + PIN doğrulandı · Knox güvenceli</div>
+            <div class="divider"></div>
+            <div class="secret-apps">
+              <div class="sapp"><div class="sapp-ic" style="background:rgba(58,123,213,0.15);border:0.5px solid rgba(58,123,213,0.3)">💼</div><div class="sapp-nm">İş Dosyaları</div></div>
+              <div class="sapp"><div class="sapp-ic" style="background:rgba(33,150,243,0.15);border:0.5px solid rgba(33,150,243,0.3)">🏦</div><div class="sapp-nm">Banka</div></div>
+              <div class="sapp"><div class="sapp-ic" style="background:rgba(156,39,176,0.15);border:0.5px solid rgba(156,39,176,0.3)">🔒</div><div class="sapp-nm">Özel Notlar</div></div>
+            </div>
+            <div class="zero-badge">Dışarıdan sıfır görsel iz</div>
+            <div style="margin-top:10px">
+              <button onclick="git('scr-home')" style="padding:6px 16px;border-radius:8px;border:0.5px solid rgba(255,255,255,0.15);background:transparent;color:rgba(255,255,255,0.5);font-size:9px;cursor:pointer">Ana Ekrana Dön</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /screen -->
+    </div><!-- /phone -->
+  </div><!-- /stage -->
+
+  <div class="info-col">
+    <div class="card">
+      <b>Nasıl denenir?</b><br>
+      1. ⚙️ Ayarlar'a dokun<br>
+      2. SGBA anahtarını aç<br>
+      3. "Gesture Kaydet" → aynı hareketi 3 kez çiz<br>
+      4. Tolerans seç<br>
+      5. Ana ekrana dön → <b>kaydettiğin hareketi</b> ekranın boş bir yerinde çiz<br>
+      6. Eşleşirse PIN ekranı açılır (demo PIN: 1938)
     </div>
- 
-    <!-- GİZLİ PANEL -->
-    <div class="ekran" id="scr-gizli">
-      <div class="success-wrap">
-        <div class="suc-icon">🔓</div>
-        <div class="suc-title">Gizli Panel</div>
-        <div class="suc-sub">Gesture doğrulandı · Knox güvenceli</div>
-        <div class="divider"></div>
-        <div class="secret-apps">
-          <div class="sapp"><div class="sapp-ic" style="background:rgba(58,123,213,0.15);border:0.5px solid rgba(58,123,213,0.3)">💼</div><div class="sapp-nm">İş Dosyaları</div></div>
-          <div class="sapp"><div class="sapp-ic" style="background:rgba(33,150,243,0.15);border:0.5px solid rgba(33,150,243,0.3)">🏦</div><div class="sapp-nm">Banka</div></div>
-          <div class="sapp"><div class="sapp-ic" style="background:rgba(156,39,176,0.15);border:0.5px solid rgba(156,39,176,0.3)">🔒</div><div class="sapp-nm">Özel Notlar</div></div>
-        </div>
-        <div class="zero-badge">Dışarıdan sıfır görsel iz</div>
-        <div style="margin-top:10px">
-          <button onclick="git('scr-home');resetGesture()" style="padding:6px 16px;border-radius:8px;border:0.5px solid rgba(255,255,255,0.15);background:transparent;color:rgba(255,255,255,0.5);font-size:9px;cursor:pointer">Ana Ekrana Dön</button>
-        </div>
-      </div>
+    <div id="durum-kart" class="card">
+      <b>Sistem Durumu</b><br>
+      <span id="dk-sgba">SGBA: Pasif</span><br>
+      <span id="dk-gesture">Gesture: Kaydedilmedi</span><br>
+      <span id="dk-tol">Tolerans: %85 Standart</span><br>
+      <span id="dk-knox">Knox: Kapalı</span><br>
+      <span id="dk-son">Son deneme: —</span>
     </div>
- 
-  </div><!-- /screen -->
-</div><!-- /phone -->
- 
-<div id="toast" class="toast"></div>
- 
-<!-- AÇIKLAMA ALTINDA -->
-<div style="max-width:260px;margin-top:16px;display:flex;flex-direction:column;gap:8px">
-  <div style="background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px 12px;font-size:10px;color:rgba(255,255,255,0.5);line-height:1.6">
-    <span style="color:#3a7bd5;font-weight:600">Nasıl dener?</span><br>
-    1. ⚙️ Ayarlar'a tıkla<br>
-    2. SGBA toggle'ını aç<br>
-    3. "Gesture Kaydet"e gir, çiz<br>
-    4. Tolerans seç<br>
-    5. Ana ekrana dön → gesture çiz
-  </div>
-  <div id="durum-kart" style="background:rgba(58,123,213,0.06);border:0.5px solid rgba(58,123,213,0.15);border-radius:10px;padding:8px 12px;font-size:9px;color:rgba(255,255,255,0.4);display:none">
-    <span style="color:#3a7bd5;font-weight:600">Sistem Durumu</span><br>
-    <span id="dk-sgba">SGBA: Pasif</span><br>
-    <span id="dk-gesture">Gesture: Kaydedilmedi</span><br>
-    <span id="dk-tol">Tolerans: %85 Standart</span><br>
-    <span id="dk-knox">Knox: Kapalı</span>
+    <button class="reset-btn" onclick="tamSifirla()">Demoyu sıfırla</button>
   </div>
 </div>
- 
+
+<div id="toast" class="toast"></div>
+
 <script>
-// Saat güncelle
+/* ---------- Genel durum ---------- */
+const state = { sgba: false, knox: false, gestureKayit: false, tolerans: 85, tolLabel: '%85 · Standart', tekrar: 0, sonSkor: null };
+let templates = [];            // kaydedilmiş 3 referans gesture
+let referenceVectors = [];     // kayıt sırasında toplanan örnekler
+const STORE_KEY = 'sgba_demo_v3';
+
+function $(id) { return document.getElementById(id); }
+
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      sgba: state.sgba, knox: state.knox, gestureKayit: state.gestureKayit,
+      tolerans: state.tolerans, tolLabel: state.tolLabel,
+      refs: templates.map(t => resample(t, RESAMPLE).map(p => ({ x: +p.x.toFixed(1), y: +p.y.toFixed(1) })))
+    }));
+  } catch (e) {}
+}
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (!d) return;
+    state.sgba = !!d.sgba; state.knox = !!d.knox;
+    state.tolerans = d.tolerans || 85; state.tolLabel = d.tolLabel || '%85 · Standart';
+    templates = Array.isArray(d.refs) ? d.refs : [];
+    state.gestureKayit = !!d.gestureKayit && templates.length === 3;
+  } catch (e) {}
+}
+
+/* ---------- Saat ---------- */
 function updateSaat() {
   const n = new Date();
-  document.getElementById('saat').textContent = n.getHours() + ':' + String(n.getMinutes()).padStart(2,'0');
+  $('saat').textContent = n.getHours() + ':' + String(n.getMinutes()).padStart(2, '0');
 }
-updateSaat();
-setInterval(updateSaat, 10000);
- 
-// State
-let state = { sgba: false, knox: false, gestureKayit: false, tolerans: 85, tolLabel: '%85 · Standart', tekrar: 0 };
- 
+updateSaat(); setInterval(updateSaat, 10000);
+
+/* ---------- Ölçekleme (telefon + PC) ---------- */
+function fit() {
+  const phone = $('phone'), stage = $('stage');
+  const pw = phone.offsetWidth, ph = phone.offsetHeight;
+  const headH = $('head').offsetHeight + 12;
+  const availW = Math.min(window.innerWidth - 24, 560);
+  const availH = window.innerHeight - headH - 24;
+  let s = Math.min(availW / pw, availH / ph, 2.4);
+  s = Math.max(s, 0.85);
+  phone.style.transform = 'scale(' + s + ')';
+  stage.style.width = (pw * s) + 'px';
+  stage.style.height = (ph * s) + 'px';
+  sizeCanvases();
+}
+window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', () => setTimeout(fit, 200));
+
+/* ---------- Navigasyon ---------- */
+let suppressClick = false;
+function openAyarlar() { if (!suppressClick) git('scr-ayarlar'); }
+
 function git(id) {
   document.querySelectorAll('.ekran').forEach(e => e.classList.remove('aktif'));
-  document.getElementById(id).classList.add('aktif');
-  if (id === 'scr-kayit') { resetGestureEkran(); }
-  if (id === 'scr-pin') {
-    pinGirilen = '';
-    pinGuncelle();
-    document.getElementById('pin-hint').textContent = 'PIN: 1938';
-    document.getElementById('pin-hint').style.color = '';
+  $(id).classList.add('aktif');
+  if (id === 'scr-kayit') resetGestureEkran();
+  if (id === 'scr-pin') { pinGirilen = ''; pinGuncelle(); $('pin-hint').textContent = 'Demo PIN: 1938'; $('pin-hint').style.color = ''; }
+  if (id === 'scr-home') updateHome();
+  sizeCanvases();
+}
+
+let toastTimer;
+function toast(msg, err) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.toggle('err', !!err);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function guncelleDurumKart() {
+  $('dk-sgba').textContent = 'SGBA: ' + (state.sgba ? '✅ Aktif' : '❌ Pasif');
+  $('dk-gesture').textContent = 'Gesture: ' + (state.gestureKayit ? '✅ Kaydedildi' : '⏳ Kaydedilmedi');
+  $('dk-tol').textContent = 'Tolerans: ' + state.tolLabel;
+  $('dk-knox').textContent = 'Knox: ' + (state.knox ? '✅ Aktif' : '❌ Kapalı');
+  $('dk-son').textContent = 'Son deneme: ' + (state.sonSkor === null ? '—' : '%' + Math.round(state.sonSkor));
+}
+
+function updateHome() {
+  const st = $('home-status'), hint = $('home-hint');
+  if (state.sgba && state.gestureKayit) {
+    st.textContent = 'Güvenli Klasör yok · Gizli simge yok';
+    hint.textContent = '✍️ Boş alanda gesture çiz → PIN';
+  } else if (state.sgba) {
+    st.textContent = 'SGBA aktif · gesture henüz yok';
+    hint.textContent = '⚙️ Ayarlar → Gesture Kaydet';
+  } else {
+    st.textContent = 'Güvenli Klasör yok · Gizli simge yok';
+    hint.textContent = '⚙️ Ayarlar\'a dokun → SGBA\'yı aktif et';
   }
 }
- 
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
+
+function applyToggleUI() {
+  $('toggle-sgba').classList.toggle('on', state.sgba);
+  $('toggle-knox').classList.toggle('on', state.knox);
+  $('sgba-durum').textContent = state.sgba ? '✅ SGBA aktif — gesture ile erişim açık' : 'SGBA şu an pasif';
+  $('sgba-durum').style.color = state.sgba ? '#3a7bd5' : 'rgba(255,255,255,0.2)';
+  $('kayit-sub').textContent = state.gestureKayit ? 'Kaydedildi ✓' : 'Henüz kaydedilmedi';
+  $('tol-sub').textContent = state.tolLabel;
+  ['80', '85', '90', '95'].forEach(v => {
+    const el = $('tc-' + v);
+    const sel = (+v === state.tolerans);
+    el.classList.toggle('selected', sel);
+    el.textContent = sel ? '✓' : '';
+  });
+  guncelleDurumKart(); updateHome();
 }
- 
-function guncelleDurumKart() {
-  document.getElementById('durum-kart').style.display = 'block';
-  document.getElementById('dk-sgba').textContent = 'SGBA: ' + (state.sgba ? '✅ Aktif' : '❌ Pasif');
-  document.getElementById('dk-gesture').textContent = 'Gesture: ' + (state.gestureKayit ? '✅ Kaydedildi' : '⏳ Kaydedilmedi');
-  document.getElementById('dk-tol').textContent = 'Tolerans: ' + state.tolLabel;
-  document.getElementById('dk-knox').textContent = 'Knox: ' + (state.knox ? '✅ Aktif' : '❌ Kapalı');
-}
- 
+
 function toggleSGBA() {
   state.sgba = !state.sgba;
-  document.getElementById('toggle-sgba').classList.toggle('on', state.sgba);
-  document.getElementById('sgba-durum').textContent = state.sgba ? '✅ SGBA aktif — gesture ile erişim açık' : 'SGBA şu an pasif';
-  document.getElementById('sgba-durum').style.color = state.sgba ? '#3a7bd5' : 'rgba(255,255,255,0.2)';
+  applyToggleUI(); save();
   toast(state.sgba ? 'SGBA aktif edildi ✓' : 'SGBA devre dışı');
-  guncelleDurumKart();
 }
- 
 function toggleKnox() {
   state.knox = !state.knox;
-  document.getElementById('toggle-knox').classList.toggle('on', state.knox);
+  applyToggleUI(); save();
   toast(state.knox ? 'Knox Biyometrik aktif ✓' : 'Knox Biyometrik kapatıldı');
-  guncelleDurumKart();
 }
- 
 function secTolerans(val, label) {
-  state.tolerans = val;
-  state.tolLabel = label;
-  ['80','85','90','95'].forEach(v => {
-    const el = document.getElementById('tc-' + v);
-    if (v == val) { el.classList.add('selected'); el.textContent = '✓'; }
-    else { el.classList.remove('selected'); el.textContent = ''; }
-  });
-  document.getElementById('tol-sub').textContent = label;
+  state.tolerans = val; state.tolLabel = label;
+  applyToggleUI(); save();
   toast('Tolerans: ' + label + ' seçildi ✓');
-  guncelleDurumKart();
   setTimeout(() => git('scr-ayarlar'), 600);
 }
- 
-// Canvas gesture kayıt (gelişmiş — benzerlik analizi ile)
-const MIN_PX = 60;
-const SIM_PASS = 80;
+
+/* ---------- Gesture matematiği ---------- */
+const MIN_PX = 60;       // kayıt için minimum uzunluk
+const SIM_PASS = 80;     // kayıt sırasında tekrarların birbirine minimum benzerliği
 const RESAMPLE = 64;
- 
-const canvas = document.getElementById('gc');
-const ctx = canvas.getContext('2d');
-canvas.width = canvas.offsetWidth || 180;
-let drawing = false, lifted = false, points = [];
-let referenceVectors = [], currentSim = null;
- 
-function getPos(e) {
-  const r = canvas.getBoundingClientRect();
-  if (e.touches) return { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top };
-  return { x: e.clientX - r.left, y: e.clientY - r.top };
-}
- 
+const HOME_MIN = 70;     // ana ekranda "dokunuş" ile "gesture" ayrımı
+
 function pathLength(pts) {
   let d = 0;
-  for (let i = 1; i < pts.length; i++) {
-    const dx = pts[i].x - pts[i-1].x, dy = pts[i].y - pts[i-1].y;
-    d += Math.sqrt(dx*dx + dy*dy);
-  }
+  for (let i = 1; i < pts.length; i++) d += Math.hypot(pts[i].x - pts[i-1].x, pts[i].y - pts[i-1].y);
   return d;
 }
- 
+
 function resample(pts, n) {
   const total = pathLength(pts);
-  if (total === 0) return [];
+  if (total === 0 || pts.length < 2) return [];
   const step = total / (n - 1);
   const out = [{ x: pts[0].x, y: pts[0].y }];
   let dist = 0;
   for (let i = 1; i < pts.length; i++) {
     const dx = pts[i].x - pts[i-1].x, dy = pts[i].y - pts[i-1].y;
-    const seg = Math.sqrt(dx*dx + dy*dy);
+    const seg = Math.hypot(dx, dy);
+    if (seg === 0) continue;
     while (dist + seg >= step * out.length && out.length < n) {
       const t = (step * out.length - dist) / seg;
-      out.push({ x: pts[i-1].x + t*dx, y: pts[i-1].y + t*dy });
+      out.push({ x: pts[i-1].x + t * dx, y: pts[i-1].y + t * dy });
     }
     dist += seg;
   }
-  while (out.length < n) out.push(pts[pts.length - 1]);
+  while (out.length < n) out.push({ x: pts[pts.length-1].x, y: pts[pts.length-1].y });
   return out;
 }
- 
-function normalize(pts) {
-  const cx = pts.reduce((s,p) => s+p.x, 0) / pts.length;
-  const cy = pts.reduce((s,p) => s+p.y, 0) / pts.length;
-  const c = pts.map(p => ({ x: p.x - cx, y: p.y - cy }));
-  const scale = Math.sqrt(c.reduce((s,p) => s + p.x*p.x + p.y*p.y, 0) / c.length);
-  return scale === 0 ? c : c.map(p => ({ x: p.x/scale, y: p.y/scale }));
+
+// Merkeze taşı + en büyük boyuta göre ölçekle (konum ve boyuttan bağımsız)
+function prep(raw) {
+  const r = resample(raw, RESAMPLE);
+  if (!r.length) return [];
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  r.forEach(p => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); });
+  const cx = r.reduce((s, p) => s + p.x, 0) / r.length;
+  const cy = r.reduce((s, p) => s + p.y, 0) / r.length;
+  const size = Math.max(maxX - minX, maxY - minY) || 1;
+  return r.map(p => ({ x: (p.x - cx) / size, y: (p.y - cy) / size }));
 }
- 
-function cosineSim(a, b) {
-  let dot = 0, na = 0, nb = 0;
-  for (let i = 0; i < a.length; i++) {
-    dot += a[i].x*b[i].x + a[i].y*b[i].y;
-    na += a[i].x*a[i].x + a[i].y*a[i].y;
-    nb += b[i].x*b[i].x + b[i].y*b[i].y;
-  }
-  if (na === 0 || nb === 0) return 0;
-  return dot / (Math.sqrt(na) * Math.sqrt(nb));
-}
- 
-function directionPenalty(a, b) {
-  const angleA = Math.atan2(a[a.length-1].y - a[0].y, a[a.length-1].x - a[0].x);
-  const angleB = Math.atan2(b[b.length-1].y - b[0].y, b[b.length-1].x - b[0].x);
-  const diff = Math.abs(angleA - angleB) % (2 * Math.PI);
-  const norm = Math.min(diff, 2 * Math.PI - diff) / Math.PI;
-  return 1 - norm * 0.4;
-}
- 
+
+// Sıralı nokta mesafesi: yön, şekil ve oran birlikte hesaba katılır
 function similarity(rawA, rawB) {
-  const a = normalize(resample(rawA, RESAMPLE));
-  const b = normalize(resample(rawB, RESAMPLE));
-  const cs = cosineSim(a, b);
-  const cs01 = (cs + 1) / 2;
-  const dir = directionPenalty(rawA, rawB);
-  return cs01 * dir * 100;
+  const a = prep(rawA), b = prep(rawB);
+  if (!a.length || !b.length) return 0;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d += Math.hypot(a[i].x - b[i].x, a[i].y - b[i].y);
+  d /= a.length;
+  return Math.max(0, 1 - d / 0.6) * 100;
 }
- 
-function avgSimilarityToRef(cur) {
-  if (referenceVectors.length === 0) return 100;
-  const sims = referenceVectors.map(ref => similarity(ref, cur));
-  return sims.reduce((s,v) => s+v, 0) / sims.length;
+
+function avgSim(refs, cur) {
+  if (!refs.length) return 100;
+  return refs.map(r => similarity(r, cur)).reduce((s, v) => s + v, 0) / refs.length;
 }
- 
+
+/* ---------- Canvas yardımcıları ---------- */
+const canvas = $('gc');
+const ctx = canvas.getContext('2d');
+const trail = $('home-trail');
+const tctx = trail.getContext('2d');
+
+function posOn(cv, e) {
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * cv.width / (r.width || 1), y: (e.clientY - r.top) * cv.height / (r.height || 1) };
+}
+
+function sizeCanvases() {
+  const w = canvas.clientWidth;
+  if (w > 0 && canvas.width !== w) { canvas.width = w; canvas.height = 130; points = []; }
+  const hs = $('scr-home');
+  if (hs.clientWidth > 0 && (trail.width !== hs.clientWidth || trail.height !== hs.clientHeight)) {
+    trail.width = hs.clientWidth; trail.height = hs.clientHeight;
+  }
+}
+
+function strokePath(c, pts, color, width) {
+  if (pts.length < 2) return;
+  c.beginPath();
+  c.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
+  c.strokeStyle = color; c.lineWidth = width || 2.5; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.stroke();
+}
 function redrawPath(pts, color) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  if (pts.length < 2) return;
-  ctx.beginPath();
-  ctx.moveTo(pts[0].x, pts[0].y);
-  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2.5;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.stroke();
+  strokePath(ctx, pts, color);
 }
- 
+
+/* ---------- Gesture kayıt ekranı ---------- */
+let drawing = false, lifted = false, points = [], currentSim = null;
+
 function setHint(text, cls) {
-  const h = document.getElementById('gc-hint');
+  const h = $('gc-hint');
   h.textContent = text;
   h.className = 'canvas-hint' + (cls ? ' ' + cls : '');
 }
- 
+
 function setSimDisplay(pct) {
-  const bar = document.getElementById('sim-bar');
-  const lbl = document.getElementById('sim-pct-label');
-  const sv = document.getElementById('ki-sim');
+  const bar = $('sim-bar'), lbl = $('sim-pct-label'), sv = $('ki-sim');
   if (pct === null) {
-    sv.textContent = '—';
-    sv.className = 'ki-val';
-    document.getElementById('sim-bar-wrap').style.display = 'none';
+    sv.textContent = '—'; sv.className = 'ki-val';
+    $('sim-bar-wrap').style.display = 'none';
     return;
   }
   const p = Math.round(pct);
-  document.getElementById('sim-bar-wrap').style.display = 'block';
+  $('sim-bar-wrap').style.display = 'block';
   lbl.textContent = p + '%';
   bar.style.width = p + '%';
   bar.className = 'sim-bar-fill' + (p < 60 ? ' low' : p < 80 ? ' mid' : '');
   sv.textContent = p + '%';
   sv.className = 'ki-val' + (p >= 80 ? ' green' : p >= 60 ? ' amber' : ' red');
 }
- 
+
 function showFailMsg(txt) {
-  const el = document.getElementById('fail-msg');
+  const el = $('fail-msg');
   el.textContent = txt;
   el.style.display = txt ? 'block' : 'none';
 }
- 
+
 function startDraw(e) {
   if (lifted) return;
   drawing = true;
-  points = [];
+  points = [posOn(canvas, e)];
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const p = getPos(e);
-  points.push(p);
-  ctx.beginPath();
-  ctx.moveTo(p.x, p.y);
   showFailMsg('');
-  document.getElementById('canvas-wrap').className = 'canvas-wrap';
+  $('canvas-wrap').className = 'canvas-wrap';
 }
- 
+
 function moveDraw(e) {
   if (!drawing) return;
-  const p = getPos(e);
+  const p = posOn(canvas, e);
+  const last = points[points.length - 1];
   points.push(p);
-  ctx.strokeStyle = 'rgba(58,123,213,0.8)';
-  ctx.lineWidth = 2.5;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.lineTo(p.x, p.y);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(p.x, p.y);
-  document.getElementById('ki-len').textContent = Math.round(pathLength(points)) + ' px';
+  strokePath(ctx, [last, p], 'rgba(58,123,213,0.85)');
+  $('ki-len').textContent = Math.round(pathLength(points)) + ' px';
 }
- 
+
 function endDraw() {
   if (!drawing) return;
-  drawing = false;
-  lifted = true;
- 
+  drawing = false; lifted = true;
+
   const len = pathLength(points);
-  document.getElementById('ki-len').textContent = Math.round(len) + ' px';
- 
+  $('ki-len').textContent = Math.round(len) + ' px';
+
   if (len < MIN_PX || points.length < 8) {
     redrawPath(points, 'rgba(232,69,69,0.6)');
     setHint('Çok kısa! Daha uzun bir hareket çiz', 'warn');
-    document.getElementById('canvas-wrap').className = 'canvas-wrap fail-border';
-    document.getElementById('onay-btn').disabled = true;
-    document.getElementById('ki-status').textContent = 'Çok Kısa';
-    document.getElementById('ki-status').className = 'ki-val red';
+    $('canvas-wrap').className = 'canvas-wrap fail-border';
+    $('onay-btn').disabled = true;
+    $('ki-status').textContent = 'Çok Kısa';
+    $('ki-status').className = 'ki-val red';
     return;
   }
- 
-  let sim = 100;
+
   if (referenceVectors.length > 0) {
-    sim = avgSimilarityToRef(points);
+    const sim = avgSim(referenceVectors, points);
     currentSim = sim;
-    const p = Math.round(sim);
     setSimDisplay(sim);
- 
     if (sim < SIM_PASS) {
       redrawPath(points, 'rgba(232,69,69,0.55)');
-      document.getElementById('canvas-wrap').className = 'canvas-wrap fail-border';
+      $('canvas-wrap').className = 'canvas-wrap fail-border';
       setHint('Benzerlik düşük! Tekrar çiz', 'warn');
-      showFailMsg('Benzerlik %' + p + ' (eşik: %' + SIM_PASS + ') — hareketi daha benzer çiz');
-      document.getElementById('onay-btn').disabled = true;
-      document.getElementById('ki-status').textContent = 'Eşleşmedi';
-      document.getElementById('ki-status').className = 'ki-val red';
-      const dot = ['rd1','rd2','rd3'][state.tekrar];
-      if (dot) { document.getElementById(dot).classList.add('fail'); setTimeout(() => document.getElementById(dot).classList.remove('fail'), 600); }
+      showFailMsg('Benzerlik %' + Math.round(sim) + ' (eşik: %' + SIM_PASS + ') — hareketi daha benzer çiz');
+      $('onay-btn').disabled = true;
+      $('ki-status').textContent = 'Eşleşmedi';
+      $('ki-status').className = 'ki-val red';
+      const dot = ['rd1', 'rd2', 'rd3'][state.tekrar];
+      if (dot) { $(dot).classList.add('fail'); setTimeout(() => $(dot).classList.remove('fail'), 600); }
       return;
     }
   } else {
     currentSim = null;
   }
- 
-  redrawPath(points, 'rgba(58,123,213,0.8)');
-  document.getElementById('canvas-wrap').className = 'canvas-wrap ok-border';
+
+  redrawPath(points, 'rgba(58,123,213,0.85)');
+  $('canvas-wrap').className = 'canvas-wrap ok-border';
   setHint('Harika! Onayla butonuna bas', 'ok');
-  document.getElementById('onay-btn').disabled = false;
-  document.getElementById('ki-status').textContent = 'Hazır ✓';
-  document.getElementById('ki-status').className = 'ki-val green';
+  $('onay-btn').disabled = false;
+  $('ki-status').textContent = 'Hazır ✓';
+  $('ki-status').className = 'ki-val green';
 }
- 
-canvas.addEventListener('mousedown', e => { e.preventDefault(); if (!lifted) startDraw(e); });
-canvas.addEventListener('mousemove', e => { e.preventDefault(); moveDraw(e); });
-canvas.addEventListener('mouseup', () => endDraw());
-canvas.addEventListener('mouseleave', () => { if (drawing) endDraw(); });
-canvas.addEventListener('touchstart', e => { e.preventDefault(); if (!lifted) startDraw(e); }, {passive:false});
-canvas.addEventListener('touchmove', e => { e.preventDefault(); moveDraw(e); }, {passive:false});
-canvas.addEventListener('touchend', e => { e.preventDefault(); endDraw(); }, {passive:false});
-canvas.addEventListener('touchcancel', () => { if (drawing) endDraw(); });
- 
+
+canvas.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault();
+  try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  startDraw(e);
+});
+canvas.addEventListener('pointermove', e => { if (drawing) { e.preventDefault(); moveDraw(e); } });
+canvas.addEventListener('pointerup', e => { e.preventDefault(); endDraw(); });
+canvas.addEventListener('pointercancel', () => endDraw());
+
 function temizle() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   points = []; drawing = false; lifted = false; currentSim = null;
-  document.getElementById('onay-btn').disabled = true;
-  setHint('Parmağını sürükle', '');
-  document.getElementById('canvas-wrap').className = 'canvas-wrap';
+  $('onay-btn').disabled = true;
+  setHint('Parmağını / fareni sürükle', '');
+  $('canvas-wrap').className = 'canvas-wrap';
   showFailMsg('');
-  document.getElementById('ki-len').textContent = '— px';
+  $('ki-len').textContent = '— px';
   setSimDisplay(null);
-  document.getElementById('ki-status').textContent = 'Bekliyor';
-  document.getElementById('ki-status').className = 'ki-val';
+  $('ki-status').textContent = 'Bekliyor';
+  $('ki-status').className = 'ki-val';
 }
- 
+
 function resetGestureEkran() {
   state.tekrar = 0;
   referenceVectors = [];
-  temizle();
-  updateDots();
-  document.getElementById('kayit-baslik').textContent = 'Adım 1/3 — Gesture Çiz';
-  document.getElementById('kayit-altbaslik').textContent = 'Parmağını kaldırmadan tek hamlede çiz';
-  document.getElementById('ki-rep').textContent = '0 / 3';
+  temizle(); updateDots();
+  $('kayit-baslik').textContent = 'Adım 1/3 — Gesture Çiz';
+  $('kayit-altbaslik').textContent = 'Parmağını kaldırmadan tek hamlede çiz';
+  $('ki-rep').textContent = '0 / 3';
 }
- 
+
 function updateDots() {
-  ['rd1','rd2','rd3'].forEach((id,i) => {
-    const d = document.getElementById(id);
-    d.classList.remove('done','active','fail');
+  ['rd1', 'rd2', 'rd3'].forEach((id, i) => {
+    const d = $(id);
+    d.classList.remove('done', 'active', 'fail');
     if (i < state.tekrar) d.classList.add('done');
     if (i === state.tekrar) d.classList.add('active');
   });
 }
- 
-const stepTitles = ['Adım 1/3 — Gesture Çiz','Adım 2/3 — Tekrar Çiz','Adım 3/3 — Son Tekrar'];
-const stepSubs = ['Parmağını kaldırmadan tek hamlede çiz','Aynı hareketi bir kez daha yap','Son kez — hareketi doğrula'];
- 
+
+const stepTitles = ['Adım 1/3 — Gesture Çiz', 'Adım 2/3 — Tekrar Çiz', 'Adım 3/3 — Son Tekrar'];
+const stepSubs = ['Parmağını kaldırmadan tek hamlede çiz', 'Aynı hareketi bir kez daha yap', 'Son kez — hareketi doğrula'];
+
 function onaylaAdim() {
   referenceVectors.push([...points]);
   state.tekrar++;
-  document.getElementById('ki-rep').textContent = state.tekrar + ' / 3';
-  document.getElementById('ki-status').textContent = 'Tekrar ' + state.tekrar + ' ✓';
-  document.getElementById('ki-status').className = 'ki-val green';
+  $('ki-rep').textContent = state.tekrar + ' / 3';
+  $('ki-status').textContent = 'Tekrar ' + state.tekrar + ' ✓';
+  $('ki-status').className = 'ki-val green';
   updateDots();
- 
+
   if (state.tekrar >= 3) {
-    setSimDisplay(currentSim !== null ? currentSim : 96);
-    document.getElementById('kayit-baslik').textContent = 'Kaydediliyor...';
+    // Kayıtlı şablonlar artık gerçek eşleştirmede kullanılıyor
+    templates = referenceVectors.slice();
     state.gestureKayit = true;
-    document.getElementById('kayit-sub').textContent = 'Kaydedildi ✓';
-    toast('Gesture başarıyla kaydedildi ✓');
-    guncelleDurumKart();
+    state.sonSkor = null;
+    // Örneklerin birbirine ortalama benzerliği
+    let tot = 0, cnt = 0;
+    for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) { tot += similarity(templates[i], templates[j]); cnt++; }
+    setSimDisplay(tot / cnt);
+    $('kayit-baslik').textContent = 'Kaydediliyor...';
+    applyToggleUI(); save();
+    toast('Gesture kaydedildi ✓ (tutarlılık %' + Math.round(tot / cnt) + ')');
     setTimeout(() => git('scr-ayarlar'), 900);
     return;
   }
- 
-  document.getElementById('kayit-baslik').textContent = stepTitles[state.tekrar];
-  document.getElementById('kayit-altbaslik').textContent = stepSubs[state.tekrar];
+
+  $('kayit-baslik').textContent = stepTitles[state.tekrar];
+  $('kayit-altbaslik').textContent = stepSubs[state.tekrar];
   setTimeout(() => temizle(), 300);
 }
- 
-// Ana ekranda gesture ile PIN ekranını aç
-let homePoints = [], homeDrawing = false;
-const homeScr = document.getElementById('scr-home');
- 
-homeScr.addEventListener('mousedown', e => {
-  if (e.target.closest('.app-ic')) return;
-  homeDrawing = true; homePoints = [];
-});
-homeScr.addEventListener('mousemove', e => {
-  if (!homeDrawing) return;
-  homePoints.push({x: e.clientX, y: e.clientY});
-});
-homeScr.addEventListener('mouseup', () => {
-  if (!homeDrawing) return;
-  homeDrawing = false;
-  if (homePoints.length > 15 && state.sgba && state.gestureKayit) {
-    git('scr-pin');
-    toast('Gesture eşleşti — PIN giriniz');
-  } else if (homePoints.length > 15 && !state.sgba) {
-    toast('Önce SGBA\'yı aktif et!');
-  } else if (homePoints.length > 15 && !state.gestureKayit) {
-    toast('Önce gesture kaydet!');
-  }
-  homePoints = [];
-});
- 
-function resetGesture() {
-  // Ana ekrana dönerken state korunur
+
+/* ---------- Ana ekranda gerçek gesture eşleştirme ---------- */
+const homeScr = $('scr-home');
+let hp = [], hd = false, fails = 0, lockUntil = 0, trailTimer;
+
+function fadeTrail() {
+  clearTimeout(trailTimer);
+  trailTimer = setTimeout(() => {
+    trail.style.transition = 'opacity 0.5s';
+    trail.style.opacity = 0;
+  }, 250);
 }
- 
-// PIN mantığı
+
+homeScr.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (Date.now() < lockUntil) {
+    toast('Çok fazla hatalı deneme. ' + Math.ceil((lockUntil - Date.now()) / 1000) + ' sn bekle', true);
+    return;
+  }
+  hd = true;
+  hp = [posOn(trail, e)];
+  clearTimeout(trailTimer);
+  trail.style.transition = 'none';
+  trail.style.opacity = 1;
+  tctx.clearRect(0, 0, trail.width, trail.height);
+});
+
+homeScr.addEventListener('pointermove', e => {
+  if (!hd) return;
+  const p = posOn(trail, e);
+  const last = hp[hp.length - 1];
+  hp.push(p);
+  strokePath(tctx, [last, p], 'rgba(58,123,213,0.8)', 3);
+});
+
+function homeEnd() {
+  if (!hd) return;
+  hd = false;
+  const len = pathLength(hp);
+
+  // Kısa hareket = normal dokunuş (uygulama ikonu vb.), gesture sayılmaz
+  if (len < HOME_MIN || hp.length < 8) { tctx.clearRect(0, 0, trail.width, trail.height); hp = []; return; }
+
+  suppressClick = true;
+  setTimeout(() => { suppressClick = false; }, 350);
+
+  const redo = (color) => { tctx.clearRect(0, 0, trail.width, trail.height); strokePath(tctx, hp, color, 3); fadeTrail(); };
+
+  if (!state.sgba) { redo('rgba(232,69,69,0.7)'); toast('Önce SGBA\'yı aktif et!', true); hp = []; return; }
+  if (!state.gestureKayit) { redo('rgba(232,69,69,0.7)'); toast('Önce gesture kaydet!', true); hp = []; return; }
+
+  const sim = avgSim(templates, hp);
+  state.sonSkor = sim;
+  guncelleDurumKart();
+
+  if (sim >= state.tolerans) {
+    fails = 0;
+    redo('rgba(60,200,120,0.9)');
+    toast('Gesture eşleşti %' + Math.round(sim) + ' ✓');
+    $('pin-match').textContent = 'Eşleşme %' + Math.round(sim) + ' · PIN gir';
+    setTimeout(() => { git('scr-pin'); $('pin-match').textContent = 'Eşleşme %' + Math.round(sim) + ' · PIN gir'; }, 450);
+  } else {
+    fails++;
+    redo('rgba(232,69,69,0.8)');
+    if (fails >= 5) {
+      lockUntil = Date.now() + 10000; fails = 0;
+      toast('5 hatalı deneme — 10 sn kilitlendi', true);
+    } else {
+      toast('Eşleşmedi %' + Math.round(sim) + ' (gereken %' + state.tolerans + ') · ' + fails + '/5', true);
+    }
+  }
+  hp = [];
+}
+homeScr.addEventListener('pointerup', homeEnd);
+homeScr.addEventListener('pointercancel', homeEnd);
+homeScr.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') homeEnd(); });
+
+/* ---------- PIN ---------- */
 const SGBA_PIN = '1938';
 let pinGirilen = '';
- 
+
 function pinGuncelle() {
-  for (let i = 1; i <= 4; i++) {
-    const box = document.getElementById('pb' + i);
-    box.textContent = pinGirilen[i-1] || '';
-  }
+  for (let i = 1; i <= 4; i++) $('pb' + i).textContent = pinGirilen[i-1] ? '●' : '';
 }
- 
+
 function pinTus(d) {
   if (pinGirilen.length >= 4) return;
   pinGirilen += d;
@@ -726,23 +828,40 @@ function pinTus(d) {
       toast('PIN doğrulandı ✓');
       setTimeout(() => { git('scr-gizli'); toast('Gizli Panel açıldı ✓'); pinGirilen = ''; pinGuncelle(); }, 350);
     } else {
-      document.getElementById('pin-hint').textContent = 'Yanlış PIN! Doğru PIN: 1938';
-      document.getElementById('pin-hint').style.color = 'rgba(232,69,69,0.85)';
+      $('pin-hint').textContent = 'Yanlış PIN!';
+      $('pin-hint').style.color = 'rgba(232,69,69,0.85)';
       setTimeout(() => {
-        pinGirilen = '';
-        pinGuncelle();
-        document.getElementById('pin-hint').textContent = 'PIN: 1938';
-        document.getElementById('pin-hint').style.color = '';
+        pinGirilen = ''; pinGuncelle();
+        $('pin-hint').textContent = 'Demo PIN: 1938';
+        $('pin-hint').style.color = '';
       }, 900);
     }
   }
 }
- 
-function pinSil() {
-  pinGirilen = pinGirilen.slice(0, -1);
-  pinGuncelle();
+function pinSil() { pinGirilen = pinGirilen.slice(0, -1); pinGuncelle(); }
+
+// PC klavyesi ile PIN
+document.addEventListener('keydown', e => {
+  if (!$('scr-pin').classList.contains('aktif')) return;
+  if (/^[0-9]$/.test(e.key)) pinTus(e.key);
+  else if (e.key === 'Backspace') pinSil();
+  else if (e.key === 'Escape') git('scr-home');
+});
+
+/* ---------- Sıfırla ---------- */
+function tamSifirla() {
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  state.sgba = false; state.knox = false; state.gestureKayit = false;
+  state.tolerans = 85; state.tolLabel = '%85 · Standart'; state.sonSkor = null;
+  templates = []; referenceVectors = []; fails = 0; lockUntil = 0;
+  applyToggleUI(); git('scr-home');
+  toast('Demo sıfırlandı');
 }
+
+/* ---------- Başlat ---------- */
+load();
+applyToggleUI();
+fit();
 </script>
 </body>
 </html>
- 
