@@ -144,6 +144,39 @@ h2 { color: #fff; font-size: 16px; font-weight: 500; margin-bottom: 4px; }
 #durum-kart { background: rgba(58,123,213,0.06); border-color: rgba(58,123,213,0.15); font-size: 10px; }
 .reset-btn { background: transparent; color: rgba(255,255,255,0.4); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 7px; font-size: 10px; cursor: pointer; }
 .reset-btn:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+
+/* Telefonun içi paneli */
+#inside { width: 100%; max-width: 900px; margin: 28px auto 0; padding: 18px 16px; background: rgba(255,255,255,0.03); border: 0.5px solid rgba(255,255,255,0.09); border-radius: 16px; }
+#inside h3 { font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+#inside .tag { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: #3a7bd5; border: 0.5px solid rgba(58,123,213,.5); border-radius: 6px; padding: 2px 6px; }
+#inside .lead { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; margin: 6px 0 14px; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.node { flex: 1 1 130px; min-width: 0; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 9px 10px; transition: all .25s; }
+.node b { display: block; font-size: 10px; color: #3a7bd5; letter-spacing: .08em; }
+.node span { display: block; font-size: 12px; color: #fff; margin: 2px 0 4px; }
+.node i { display: block; font-style: normal; font-size: 10px; color: rgba(255,255,255,.45); line-height: 1.4; min-height: 28px; }
+.node.on { border-color: #3a7bd5; box-shadow: 0 0 12px rgba(58,123,213,.45); background: rgba(58,123,213,.1); }
+.node.done { border-color: rgba(58,123,213,.5); }
+.node.ok { border-color: #3cc878; box-shadow: 0 0 12px rgba(60,200,120,.35); background: rgba(60,200,120,.08); }
+.node.bad { border-color: #e84545; box-shadow: 0 0 12px rgba(232,69,69,.3); background: rgba(232,69,69,.07); }
+.viz { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.vbox { background: #050816; border: 0.5px solid rgba(255,255,255,.08); border-radius: 10px; padding: 6px; }
+.vbox canvas { display: block; width: 100%; height: auto; }
+.vbox label { display: block; font-size: 10px; color: rgba(255,255,255,.5); margin-top: 4px; text-align: center; }
+.score { margin-bottom: 12px; }
+.score-top { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,.6); margin-bottom: 6px; }
+.score-bg { position: relative; height: 8px; background: rgba(255,255,255,.08); border-radius: 5px; }
+.score-fill { height: 100%; width: 0; border-radius: 5px; background: #3a7bd5; transition: width .4s; }
+.score-fill.ok { background: #3cc878; }
+.score-fill.bad { background: #e84545; }
+.score-thr { position: absolute; top: -3px; width: 2px; height: 14px; background: #f0a742; left: 85%; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; margin-bottom: 12px; }
+.metrics div { background: rgba(255,255,255,.04); border-radius: 8px; padding: 6px 8px; font-size: 9px; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .05em; }
+.metrics b { display: block; font-size: 13px; color: #fff; font-family: monospace; margin-top: 2px; text-transform: none; letter-spacing: 0; font-weight: 600; }
+.plog { font-family: monospace; font-size: 11px; color: rgba(255,255,255,.55); line-height: 1.7; min-height: 60px; white-space: pre-wrap; word-break: break-word; }
+.plog .ok { color: #3cc878; }
+.plog .bad { color: #e84545; }
+#inside .note { font-size: 10px; color: rgba(255,255,255,.35); margin-top: 8px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -342,6 +375,43 @@ h2 { color: #fff; font-size: 16px; font-weight: 500; margin-bottom: 4px; }
     <button class="reset-btn" onclick="tamSifirla()">Demoyu sıfırla</button>
   </div>
 </div>
+
+<section id="inside">
+  <h3>Telefonun içinde ne oluyor? <span class="tag">canlı</span></h3>
+  <p class="lead">Üstteki telefonda çizdiğin her hareket, aşağıdaki katmanlardan alttan yukarı geçer: <b style="color:#fff;font-weight:500">K4 → K3 → K2 → K0 → K1</b>. Katman kartları hareketle birlikte yanar, rakamlar ve şekiller senin çizimin üzerinden anlık hesaplanır.</p>
+
+  <div class="flow">
+    <div class="node" id="n4"><b>K4</b><span>Donanım · TEE</span><i id="n4s">bekliyor</i></div>
+    <div class="node" id="n3"><b>K3</b><span>Sensör</span><i id="n3s">bekliyor</i></div>
+    <div class="node" id="n2"><b>K2</b><span>Ana Menü</span><i id="n2s">bekliyor</i></div>
+    <div class="node" id="n0"><b>K0</b><span>Gesture</span><i id="n0s">bekliyor</i></div>
+    <div class="node" id="n1"><b>K1</b><span>PIN</span><i id="n1s">bekliyor</i></div>
+  </div>
+
+  <div class="viz">
+    <div class="vbox"><canvas id="v-raw" width="300" height="210"></canvas><label>① Ham iz (K3 sensör örnekleri)</label></div>
+    <div class="vbox"><canvas id="v-res" width="300" height="210"></canvas><label>② 64 noktaya yeniden örnekleme</label></div>
+    <div class="vbox"><canvas id="v-cmp" width="300" height="210"></canvas><label>③ Normalize · mavi: senin hareketin, turuncu: kayıtlı şablon</label></div>
+  </div>
+
+  <div class="score">
+    <div class="score-top"><span>④ Şablon benzerlik skoru (K0)</span><span id="score-txt">—</span></div>
+    <div class="score-bg"><div class="score-fill" id="score-fill"></div><div class="score-thr" id="score-thr"></div></div>
+  </div>
+
+  <div class="metrics">
+    <div>Örnek sayısı<b id="m-n">—</b></div>
+    <div>Süre<b id="m-dur">—</b></div>
+    <div>Örnekleme<b id="m-hz">—</b></div>
+    <div>Ort. hız<b id="m-spd">—</b></div>
+    <div>Basınç<b id="m-pr">—</b></div>
+    <div>Giriş<b id="m-in">—</b></div>
+    <div>Eşleştirme<b id="m-dt">—</b></div>
+  </div>
+
+  <div class="plog" id="plog"></div>
+  <p class="note">Not: Örnek sayısı, süre, hız, basınç ve skor tarayıcıda gerçekten ölçülür/hesaplanır. K4 (Donanım · TEE) katmanı demoda simülasyondur; gerçek cihazda şablon TEE içinde saklanır ve karşılaştırma orada yapılır.</p>
+</section>
 
 <div id="toast" class="toast"></div>
 
@@ -568,6 +638,163 @@ function redrawPath(pts, color) {
   strokePath(ctx, pts, color);
 }
 
+/* ---------- Telefonun içi: canlı boru hattı ---------- */
+const PL = { ts: [], pr: [], pts: [], len: 0, type: '', mode: '', live: false, lastUI: 0 };
+
+function nodeSet(k, text, cls) {
+  const n = $('n' + k);
+  n.className = 'node' + (cls ? ' ' + cls : '');
+  $('n' + k + 's').textContent = text;
+}
+
+function plLog(msg, cls) {
+  const el = $('plog');
+  const d = document.createElement('div');
+  if (cls) d.className = cls;
+  const t = new Date();
+  const ts = String(t.getMinutes()).padStart(2, '0') + ':' + String(t.getSeconds()).padStart(2, '0') + '.' + String(t.getMilliseconds()).padStart(3, '0');
+  d.textContent = ts + '  ' + msg;
+  el.prepend(d);
+  while (el.children.length > 9) el.removeChild(el.lastChild);
+}
+
+function plIdle() {
+  [4, 3, 2, 0, 1].forEach(k => nodeSet(k, 'bekliyor', ''));
+  $('score-thr').style.left = state.tolerans + '%';
+  plLog('Hazır — üstteki telefonda bir gesture çiz');
+}
+
+function plMetrics() {
+  const n = PL.ts.length;
+  const dur = n > 1 ? PL.ts[n - 1] - PL.ts[0] : 0;
+  $('m-n').textContent = n;
+  $('m-dur').textContent = Math.round(dur) + ' ms';
+  $('m-hz').textContent = dur > 0 ? Math.round((n - 1) / dur * 1000) + ' Hz' : '—';
+  $('m-spd').textContent = dur > 0 ? Math.round(PL.len / dur * 1000) + ' px/s' : '—';
+  const pr = PL.pr.length ? PL.pr.reduce((a, b) => a + b, 0) / PL.pr.length : 0;
+  $('m-pr').textContent = pr.toFixed(2);
+  $('m-in').textContent = PL.type === 'mouse' ? 'fare' : PL.type === 'touch' ? 'dokunmatik' : PL.type === 'pen' ? 'kalem' : (PL.type || '—');
+}
+
+function fitDraw(c, pts, color, dots) {
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, c.width, c.height);
+  if (!pts || pts.length < 2) return;
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  pts.forEach(p => { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); });
+  const m = 16, w = (x1 - x0) || 1, h = (y1 - y0) || 1;
+  const s = Math.min((c.width - 2 * m) / w, (c.height - 2 * m) / h);
+  const ox = (c.width - w * s) / 2 - x0 * s, oy = (c.height - h * s) / 2 - y0 * s;
+  const q = pts.map(p => ({ x: p.x * s + ox, y: p.y * s + oy }));
+  strokePath(g, q, color, 2);
+  if (dots) { g.fillStyle = color; q.forEach(p => { g.beginPath(); g.arc(p.x, p.y, 2.2, 0, 6.283); g.fill(); }); }
+}
+
+function drawCmp(cur, ref) {
+  const c = $('v-cmp'), g = c.getContext('2d');
+  g.clearRect(0, 0, c.width, c.height);
+  const s = Math.min(c.width, c.height) * 0.75;
+  const map = p => ({ x: c.width / 2 + p.x * s, y: c.height / 2 + p.y * s });
+  const a = prep(cur).map(map);
+  if (!a.length) return;
+  const b = ref ? prep(ref).map(map) : null;
+  if (b && b.length === a.length) {
+    g.strokeStyle = 'rgba(255,255,255,0.14)'; g.lineWidth = 1;
+    for (let i = 0; i < a.length; i += 3) { g.beginPath(); g.moveTo(a[i].x, a[i].y); g.lineTo(b[i].x, b[i].y); g.stroke(); }
+    strokePath(g, b, 'rgba(240,167,66,0.9)', 2);
+  }
+  strokePath(g, a, 'rgba(58,123,213,0.95)', 2);
+}
+
+function setScore(sim, thr) {
+  const f = $('score-fill');
+  if (sim === null) { f.style.width = '0%'; f.className = 'score-fill'; $('score-txt').textContent = '—'; return; }
+  const pass = sim >= thr;
+  f.style.width = Math.min(100, Math.round(sim)) + '%';
+  f.className = 'score-fill ' + (pass ? 'ok' : 'bad');
+  $('score-thr').style.left = thr + '%';
+  $('score-txt').textContent = '%' + Math.round(sim) + ' / eşik %' + thr + ' → ' + (pass ? 'GEÇTİ' : 'REDDEDİLDİ');
+}
+
+function bestRef(refs, cur) {
+  let best = null, bs = -1;
+  refs.forEach(r => { const s = similarity(r, cur); if (s > bs) { bs = s; best = r; } });
+  return best;
+}
+
+function plBegin(mode, e, p) {
+  PL.ts = [e.timeStamp]; PL.pr = [e.pressure || 0]; PL.pts = [p]; PL.len = 0;
+  PL.type = e.pointerType; PL.mode = mode; PL.live = true; PL.lastUI = 0;
+  nodeSet(4, 'dokunmatik kesme (IRQ) geldi', 'on');
+  nodeSet(3, 'örnekleniyor…', 'on');
+  nodeSet(2, 'bekliyor', ''); nodeSet(0, 'bekliyor', ''); nodeSet(1, 'bekliyor', '');
+  $('m-dt').textContent = '—';
+  setScore(null, state.tolerans);
+  $('score-thr').style.left = (mode === 'home' ? state.tolerans : SIM_PASS) + '%';
+  $('v-res').getContext('2d').clearRect(0, 0, 300, 210);
+  $('v-cmp').getContext('2d').clearRect(0, 0, 300, 210);
+  plLog('[' + (mode === 'home' ? 'Ana ekran' : 'Kayıt ekranı') + '] temas başladı (' + (e.pointerType || '?') + ')');
+}
+
+function plSample(e, p) {
+  if (!PL.live) return;
+  const last = PL.pts[PL.pts.length - 1];
+  PL.len += Math.hypot(p.x - last.x, p.y - last.y);
+  PL.pts.push(p); PL.ts.push(e.timeStamp); PL.pr.push(e.pressure || 0);
+  const now = performance.now();
+  if (now - PL.lastUI > 60) {
+    PL.lastUI = now;
+    plMetrics();
+    fitDraw($('v-raw'), PL.pts, 'rgba(58,123,213,0.9)', false);
+  }
+}
+
+function plEnd(mode, pts, res) {
+  PL.live = false;
+  const home = mode === 'home';
+  plMetrics();
+  fitDraw($('v-raw'), pts, 'rgba(58,123,213,0.9)', false);
+  fitDraw($('v-res'), resample(pts, RESAMPLE), 'rgba(58,123,213,0.9)', true);
+  nodeSet(4, 'dokunmatik sinyal bitti', 'done');
+  nodeSet(3, PL.ts.length + ' örnek okundu', 'done');
+
+  if (res.tap) {
+    drawCmp([], null); setScore(null, state.tolerans);
+    nodeSet(2, 'kısa dokunuş → ikona iletildi', 'done');
+    nodeSet(0, 'gesture sayılmadı', ''); nodeSet(1, '—', '');
+    plLog('Kısa dokunuş (<' + HOME_MIN + ' px): normal uygulama olayı, gesture motoru çalışmadı');
+    return;
+  }
+  if (res.skip) {
+    drawCmp(pts, null); setScore(null, state.tolerans);
+    nodeSet(2, 'olay tüketildi', 'done');
+    nodeSet(0, res.skip, 'bad'); nodeSet(1, '—', '');
+    plLog(res.skip, 'bad');
+    return;
+  }
+  if (res.first) {
+    drawCmp(pts, null); setScore(null, SIM_PASS);
+    nodeSet(2, 'Ayarlar → kayıt ekranı', 'done');
+    nodeSet(0, 'ilk örnek şablon adayı', 'ok'); nodeSet(1, '—', '');
+    plLog('İlk örnek alındı, karşılaştıracak şablon yok', 'ok');
+    return;
+  }
+
+  const pass = res.sim >= res.thr;
+  drawCmp(pts, res.ref);
+  setScore(res.sim, res.thr);
+  $('m-dt').textContent = res.dt.toFixed(2) + ' ms';
+  nodeSet(2, home ? 'görünmez katman olayı tüketti (ikon yok)' : 'Ayarlar → kayıt ekranı', 'done');
+  nodeSet(0, 'skor %' + Math.round(res.sim) + ' · eşik %' + res.thr, pass ? 'ok' : 'bad');
+  if (home) {
+    nodeSet(4, pass ? 'şablon karşılaştırıldı (simüle TEE)' : 'eşleşme yok (simüle TEE)', pass ? 'ok' : 'bad');
+    nodeSet(1, pass ? 'PIN ekranı açılıyor' : 'kapalı kaldı', pass ? 'ok' : 'bad');
+  } else {
+    nodeSet(1, '—', '');
+  }
+  plLog('Skor %' + Math.round(res.sim) + ' ' + (pass ? '≥' : '<') + ' eşik %' + res.thr + ' → ' + (pass ? 'GEÇTİ' : 'REDDEDİLDİ') + ' (' + res.dt.toFixed(2) + ' ms)', pass ? 'ok' : 'bad');
+}
+
 /* ---------- Gesture kayıt ekranı ---------- */
 let drawing = false, lifted = false, points = [], currentSim = null;
 
@@ -603,6 +830,7 @@ function startDraw(e) {
   if (lifted) return;
   drawing = true;
   points = [posOn(canvas, e)];
+  plBegin('kayit', e, points[0]);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   showFailMsg('');
   $('canvas-wrap').className = 'canvas-wrap';
@@ -614,6 +842,7 @@ function moveDraw(e) {
   const last = points[points.length - 1];
   points.push(p);
   strokePath(ctx, [last, p], 'rgba(58,123,213,0.85)');
+  plSample(e, p);
   $('ki-len').textContent = Math.round(pathLength(points)) + ' px';
 }
 
@@ -626,6 +855,7 @@ function endDraw() {
 
   if (len < MIN_PX || points.length < 8) {
     redrawPath(points, 'rgba(232,69,69,0.6)');
+    plEnd('kayit', points, { skip: 'çok kısa (<' + MIN_PX + ' px), reddedildi' });
     setHint('Çok kısa! Daha uzun bir hareket çiz', 'warn');
     $('canvas-wrap').className = 'canvas-wrap fail-border';
     $('onay-btn').disabled = true;
@@ -635,7 +865,9 @@ function endDraw() {
   }
 
   if (referenceVectors.length > 0) {
+    const t0 = performance.now();
     const sim = avgSim(referenceVectors, points);
+    plEnd('kayit', points, { sim, thr: SIM_PASS, ref: bestRef(referenceVectors, points), dt: performance.now() - t0 });
     currentSim = sim;
     setSimDisplay(sim);
     if (sim < SIM_PASS) {
@@ -652,6 +884,7 @@ function endDraw() {
     }
   } else {
     currentSim = null;
+    plEnd('kayit', points, { first: true });
   }
 
   redrawPath(points, 'rgba(58,123,213,0.85)');
@@ -751,10 +984,12 @@ homeScr.addEventListener('pointerdown', e => {
   if (e.pointerType === 'mouse' && e.button !== 0) return;
   if (Date.now() < lockUntil) {
     toast('Çok fazla hatalı deneme. ' + Math.ceil((lockUntil - Date.now()) / 1000) + ' sn bekle', true);
+    plLog('Kilitli: olay işlenmeden reddedildi', 'bad');
     return;
   }
   hd = true;
   hp = [posOn(trail, e)];
+  plBegin('home', e, hp[0]);
   clearTimeout(trailTimer);
   trail.style.transition = 'none';
   trail.style.opacity = 1;
@@ -767,6 +1002,7 @@ homeScr.addEventListener('pointermove', e => {
   const last = hp[hp.length - 1];
   hp.push(p);
   strokePath(tctx, [last, p], 'rgba(58,123,213,0.8)', 3);
+  plSample(e, p);
 });
 
 function homeEnd() {
@@ -775,17 +1011,19 @@ function homeEnd() {
   const len = pathLength(hp);
 
   // Kısa hareket = normal dokunuş (uygulama ikonu vb.), gesture sayılmaz
-  if (len < HOME_MIN || hp.length < 8) { tctx.clearRect(0, 0, trail.width, trail.height); hp = []; return; }
+  if (len < HOME_MIN || hp.length < 8) { plEnd('home', hp, { tap: true }); tctx.clearRect(0, 0, trail.width, trail.height); hp = []; return; }
 
   suppressClick = true;
   setTimeout(() => { suppressClick = false; }, 350);
 
   const redo = (color) => { tctx.clearRect(0, 0, trail.width, trail.height); strokePath(tctx, hp, color, 3); fadeTrail(); };
 
-  if (!state.sgba) { redo('rgba(232,69,69,0.7)'); toast('Önce SGBA\'yı aktif et!', true); hp = []; return; }
-  if (!state.gestureKayit) { redo('rgba(232,69,69,0.7)'); toast('Önce gesture kaydet!', true); hp = []; return; }
+  if (!state.sgba) { plEnd('home', hp, { skip: 'SGBA kapalı: hareket işlenmedi' }); redo('rgba(232,69,69,0.7)'); toast('Önce SGBA\'yı aktif et!', true); hp = []; return; }
+  if (!state.gestureKayit) { plEnd('home', hp, { skip: 'kayıtlı şablon yok: karşılaştırılamadı' }); redo('rgba(232,69,69,0.7)'); toast('Önce gesture kaydet!', true); hp = []; return; }
 
+  const t0 = performance.now();
   const sim = avgSim(templates, hp);
+  plEnd('home', hp, { sim, thr: state.tolerans, ref: bestRef(templates, hp), dt: performance.now() - t0 });
   state.sonSkor = sim;
   guncelleDurumKart();
 
@@ -826,8 +1064,10 @@ function pinTus(d) {
   if (pinGirilen.length === 4) {
     if (pinGirilen === SGBA_PIN) {
       toast('PIN doğrulandı ✓');
+      nodeSet(1, 'PIN doğru → Gizli Panel', 'ok'); plLog('PIN doğrulandı → Gizli Panel açıldı', 'ok');
       setTimeout(() => { git('scr-gizli'); toast('Gizli Panel açıldı ✓'); pinGirilen = ''; pinGuncelle(); }, 350);
     } else {
+      nodeSet(1, 'yanlış PIN', 'bad'); plLog('Yanlış PIN girildi', 'bad');
       $('pin-hint').textContent = 'Yanlış PIN!';
       $('pin-hint').style.color = 'rgba(232,69,69,0.85)';
       setTimeout(() => {
@@ -862,6 +1102,7 @@ function tamSifirla() {
 load();
 applyToggleUI();
 fit();
+plIdle();
 </script>
 </body>
 </html>
