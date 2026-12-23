@@ -13,106 +13,65 @@
 
 👉 [v3 Use Cases TR](https://doganselvi.github.io/SGBA_Teknik_Rapor/sgba_kullanim_senaryolari.html) | [EN](https://doganselvi.github.io/SGBA_Teknik_Rapor/sgba_use_cases_eng.html)
 
-# 🛡️ SGBA — Zero-Visual Trace Security Algorithm (v3.0)
+# 🛡️ HTGE — Sıfır Görsel İzli Güvenlik Algoritması (v3.0)
 
-SGBA (Zero-Visual Trace Security Algorithm) is a next-generation, gesture-based and behavior-analysis-driven security approach that enables access to hidden layers on mobile devices **without leaving any visual trace**.
+**(Hareket Tabanlı Gizli Erişim)**, mobil cihazlarda herhangi bir görsel iz bırakmadan gizli katmanlara erişim sağlayan, hareket tabanlı ve davranış analizi odaklı yeni nesil bir güvenlik yaklaşımıdır. Artık yalnızca bir konsept değil; **gerçek bir mobil cihaz üzerinde uçtan uca çalışan** aktif bir sistemdir.
 
----
+## 🚀 Proje Vizyonu
+Geleneksel güvenlik çözümleri (ör. gizli klasörler) her zaman bir iz bırakır:
+- Simge (icon)
+- Kilit ekranı
+- Erişim ipuçları
 
-## 🚀 Project Vision
+SGBA bu izlerin tamamını ortadan kaldırır. Dışarıdan bakıldığında cihaz tamamen normal görünür. Gizli katman yalnızca kullanıcının kendi belirlediği ve sergilediği hareketle tetiklenir.
 
-Traditional security solutions (e.g. hidden folders) always leave a **trace**:
-- icon
-- lock screen
-- access hints
+## 🧠 Temel Yaklaşım
+SGBA, kullanıcıya özgü dokunma davranışını analiz eder ve doğrular:
+- Zamanlama
+- Hareket deseni
+- Hız
+- Basınç (genişletilebilir)
 
-SGBA eliminates all of these traces entirely.
+Bu sayede sistem:
+- Rastgele dokunuşları reddeder
+- Yalnızca gerçek kullanıcıyı tanır
 
-> From the outside, the device looks completely normal.  
-> The hidden layer is triggered only by the user's own gesture.
+## 🛠️ Teknik Özellikler
 
----
+### 🔹 Algoritma
+- DTW (Dynamic Time Warping) tabanlı hareket doğrulama
+- Vektörleştirilmiş hareket karşılaştırma
 
-## 🧠 Core Approach
+### 🔹 Yapay Zekâ ve Optimizasyon
+- NPU (Neural Processing Unit) üzerinde çalışacak şekilde tasarlandı
+- Olay güdümlü (event-driven) tetikleme (yalnızca ihtiyaç anında aktif)
+- Ultra düşük güç tüketimi
 
-SGBA analyzes and verifies user-specific touch behavior:
+### 🔹 Güvenlik Katmanları
+- **Hız filtresi** → kazara dokunuşları engeller
+- **Yakınlık Sensörü** → cepte tetiklenmeyi önler
+- **Geri bildirim bastırma** → kaba kuvvet (brute-force) denemelerini zorlaştırır
 
-- Timing
-- Movement pattern
-- Speed
-- Pressure (extensible)
+## 🧪 Güvenlik Analizi
+SGBA aşağıdaki saldırı türlerine karşı test edilmiştir:
+- ❌ **Brute Force** → geri bildirim yok → öğrenme engellenir
+- ❌ **Shoulder Surfing (Omuz Sörfü)** → görsel iz yok → görsel olarak takip edilemez
+- ❌ **Kazara Tetikleme** → sensör + hız filtresi ile engellenir
 
-This allows the system to:
-- reject random touches
-- recognize only the real user
+## 🧩 Demolar ve Simülasyonlar
+- `sgba_gesture_kayit.html` → Hareket kayıt ve doğrulama süreci
+- `sgba_guvenlik_analizi.html` → Saldırı simülasyonları
+- `sgba_kullanim_senaryolari.html` → Gerçek dünya kullanım senaryoları
+- `SGBA_Konsept_Demo_v2.9.pdf` → Matematiksel temeller ve sistem mimarisi
 
----
+## 🌍 Kullanım Senaryoları
+- 📰 Gazetecilik ve Aktivizm
+- 👨‍👩‍👧‍👦 Ebeveyn gizlilik ihtiyaçları
+- 🏢 Kurumsal BYOD politikaları
+- 🔐 Yüksek gizlilik gerektiren bireysel kullanım
 
-## 🛠️ Technical Specifications
+## 👨‍💻 Geliştirici
+Bu proje, Ankara'da öğrenim gören bir **12. sınıf ATP öğrencisi** tarafından geliştirilmiştir.
 
-### 🔹 Algorithm
-- **DTW (Dynamic Time Warping)** based gesture verification
-- Vectorized movement comparison
-
-### 🔹 AI & Optimization
-- Designed to run on the NPU (Neural Processing Unit)
-- Event-driven triggering (active only when needed)
-- Ultra-low power consumption
-
-### 🔹 Security Layers
-- Speed filter → blocks accidental touches
-- Proximity Sensor → prevents in-pocket triggering
-- Feedback suppression → makes brute-force attempts harder
-
----
-
-## 🧪 Security Analysis
-
-SGBA has been tested against the following attack types:
-
-- ❌ Brute Force → no feedback → learning is blocked
-- ❌ Shoulder Surfing → no visual trace → cannot be visually tracked
-- ❌ Accidental Trigger → blocked by sensor + speed filter
-
----
-
-## 🧩 Demos & Simulations
-
-- `sgba_gesture_kayit.html`  
-  → Gesture recording and verification process
-
-- `sgba_guvenlik_analizi.html`  
-  → Attack simulations
-
-- `sgba_kullanim_senaryolari.html`  
-  → Real-world usage scenarios
-
-- `SGBA_Konsept_Demo_v2.9.pdf`  
-  → Mathematical foundations and system architecture
-
----
-
-## 🌍 Use Cases
-
-- 📰 Journalism & Activism
-- 👨‍👩‍👧‍👦 Parental privacy needs
-- 🏢 Corporate BYOD policies
-- 🔐 High-privacy individual use
-
----
-
-
-
----
-
-## 👨‍💻 Developer
-
-This project was developed by an 11th-grade ATP student based in Ankara,  
-pursuing a degree in Electrical & Electronics Engineering.
-
----
-
-## 📌 Note
-
-This project is a **concept and prototype study**.  
-Its goal is to present an alternative model to existing mobile security approaches.
+## 📌 Güncel Durum
+HTGE **gerçek mobil cihaz üzerinde %100 çalışır duruma** getirilmiş olup, mevcut mobil güvenlik yaklaşımlarına alternatif ve uygulanabilir bir model sunmaktadır.
